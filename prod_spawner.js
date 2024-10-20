@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (let i = 0; i < count; i++) {
       const box = document.createElement("a-box"); // Create a new box element
-      box.setAttribute("position", `${i * -0.5} 0 0`); // Set position, spacing the boxes
-      box.setAttribute("width", "0.45");
-      box.setAttribute("height", "1");
-      box.setAttribute("depth", "0.3");
+      box.setAttribute("position", `${i * -0.25} 0 0`); // Set position, spacing the boxes
+      box.setAttribute("width", "0.225");
+      box.setAttribute("height", ".5");
+      box.setAttribute("depth", "0.15");
       box.setAttribute("color", color);
       box.setAttribute("grabbable", ""); // Add grabbable attribute
       box.setAttribute("opacity", "0.5");
@@ -23,9 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (let i = 0; i < count; i++) {
       const box = document.createElement("a-cylinder"); // Create a new box element
-      box.setAttribute("position", `${i * -0.3} 0 0`); // Set position, spacing the boxes
-      box.setAttribute("radius", "0.1");
-      box.setAttribute("height", "0.9");
+      box.setAttribute("position", `${i * -0.15} 0 0`); // Set position, spacing the boxes
+      box.setAttribute("radius", "0.05");
+      box.setAttribute("height", "0.45");
       box.setAttribute("color", color);
       box.setAttribute("grabbable", ""); //a Add grabbable attribute
       box.setAttribute("opacity", "0.5");
