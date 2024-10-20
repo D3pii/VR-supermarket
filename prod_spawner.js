@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
       box.setAttribute("color", `#${color}`);
       box.setAttribute("grabbable", ""); // Add grabbable attribute
       box.setAttribute("opacity", "0.5");
-      box.setAttribute("grab-listener")
+      box.setAttribute("log-held-item", "")
+      box.setAttribute("class", "pakken")
 
       // Append the box to the scene
       container.appendChild(box);
@@ -29,7 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
       box.setAttribute("color", `#${color}`);
       box.setAttribute("grabbable", ""); //a Add grabbable attribute
       box.setAttribute("opacity", "0.5");
-      box.setAttribute("grab-listener")
+      box.setAttribute("log-held-item", "")
+      box.setAttribute("class", "pakken")
       
 
       // Append the box to the scene
