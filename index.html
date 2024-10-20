@@ -12,9 +12,18 @@
   <body>
     <a-scene>
       <a-sky color="#ECECEC"></a-sky>
-      
 
-      
+      <a-assets>
+        <a-asset-item
+          id="supermarkt"
+          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/supermarkt.glb?v=1729441114714"
+        ></a-asset-item>
+      </a-assets>
+      <a-entity
+        gltf-model="#supermarkt"
+        position="5 0 -40"
+                
+      ></a-entity>
       
       <a-entity
         id="rig"
