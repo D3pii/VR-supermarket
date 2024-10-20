@@ -11,6 +11,8 @@
   </head>
   <body>
     <a-scene>
+      <a-sky color="#ECECEC"></a-sky>
+
       <a-entity
         id="rig"
         movement-controls="fly: false; speed: 0.1; constrainToNavMesh: false"
@@ -36,9 +38,24 @@
       </a-entity>
 
       <!-- hover & drag-drop won't have any obvious effect without some additional event handlers or components. See the examples page for more -->
-      <a-box log-held-item grabbable color="blue" position="0 0 -1"></a-box>
-            <a-sky color="#ECECEC"></a-sky>
-
+      <a-box
+        log-held-item
+        grabbable
+        color="blue"
+        position="0 1 -1"
+        depth="0.25"
+        height="0.25"
+        width="0.25"
+      ></a-box>
+      <a-box
+        log-held-item
+        grabbable
+        color="purple"
+        position="1 1 -1"
+        depth="0.25"
+        height="0.25"
+        width="0.25"
+      ></a-box>
     </a-scene>
   </body>
 </html>
