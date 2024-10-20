@@ -5,3 +5,29 @@ AFRAME.registerComponent('log-held-item', {
     });
   }
 });
+AFRAME.registerComponent("log-camera-position", {
+        init: function () {
+          var self = this;
+          window.addEventListener("keydown", function (event) {
+            if (event.key === "[") {
+              var position = self.el.getAttribute("position");
+              console.log(
+                "Camera position:",
+                position.x,
+                position.y,
+                position.z
+              );
+            }
+            if (event.key === "]") {
+              self.el.setAttribute("wasd-controls", "acceleration: 75");
+            }
+          });
+
+          window.addEventListener("keyup", function (event) {
+            if (event.key === "]") {
+              self.el.setAttribute("wasd-controls", "acceleration: 250");
+            }
+          });
+        },
+      });
+      
