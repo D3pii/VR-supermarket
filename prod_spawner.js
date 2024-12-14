@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.setAttribute("height", "0.45");
       box.setAttribute("color", `#${color}`);
       box.setAttribute("grabbable", ""); //a Add grabbable attribute
-      box.setAttribute("opacity", "00");
+      box.setAttribute("opacity", "1");
       box.setAttribute("log-held-item", "")
       box.setAttribute("class", "pakken")
       
