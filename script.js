@@ -7,6 +7,9 @@ function playAudio(url) {
   const audio = new Audio(url);
   audio.play();
 }
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 
 AFRAME.registerComponent("thumbstick-logging", {
@@ -24,7 +27,12 @@ AFRAME.registerComponent("log-held-item", {
     this.el.addEventListener("grab-start", (evt) => {
       var color = evt.detail.target.components.material.attrValue.color;
       console.log("Holding item:", color);
-
+      
+      if (GAME_DONE){
+        return
+      }
+      
+      
       if (items.includes(color)) {
         console.log("Product should be grabbed");
         items = items.filter((item) => item !== color);
@@ -39,12 +47,12 @@ AFRAME.registerComponent("log-held-item", {
         console.log("all items are grabbed");
         
         if (!GAME_DONE) {
-          console.log("emitted done")
+          console.log("emitted done");
           this.el.emit("done");
-          playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184")
+          sleep(5000);
+          playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184");
           GAME_DONE = true;
         }
-        return;
       }
     });
   },

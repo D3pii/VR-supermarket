@@ -1,0 +1,15 @@
+# Gebruiksaanwijzing
+## bewegen
+met de linker joystick kan je naar voren bewegen en met de rechter joystick kan je de camera roteren.
+
+## spullen oppakken
+om producten op te pakken kan je met een van de twee handen naar het product toe gaan en dan de knop onder de wijsvinger in te drukken. 
+
+Als het product op het boodschappenlijstje staat hoor je kort erna een geluidje.
+Als de boodschappenlijst leeg is krijg je een belletje te horen.
+
+## huidige producten
+
+
+# Animatie
+de animatie zit
