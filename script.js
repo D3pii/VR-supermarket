@@ -8,15 +8,17 @@ AFRAME.registerComponent("log-held-item", {
       audio.play();
     }
     this.el.addEventListener("grab-start", (evt) => {
-      console.log(
-        "Holding item:",
-        evt.detail.target.components.material.attrValue.color
-      );
-      if (items.include(evt.detail.target.components.material.attrValue.color))
-      play()
+      var color = evt.detail.target.components.material.attrValue.color
+      console.log("Holding item:", color);
+      
+      if (items.con){
+        
+      }
+      
     });
   },
 });
+
 AFRAME.registerComponent("log-camera-position", {
   init: function () {
     var self = this;
