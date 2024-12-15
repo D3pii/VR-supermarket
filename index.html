@@ -8,6 +8,8 @@
     <script src="https://unpkg.com/super-hands@3.0.3/dist/super-hands.min.js"></script>
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/deltaluca/aframe-physics-system@latest/dist/aframe-physics-system.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.2/dist/aframe-extras.min.js"></script>
+
   </head>
   <body>
     <a-scene obb-collider="showColliders: true">
@@ -47,6 +49,7 @@
         rotation="0 0 0"
         right-joystick-rotation
         log-camera-position
+                kinematic-body foo
       >
         <!-- Camera for looking around -->
         <a-entity id="camera" camera look-controls></a-entity>
@@ -127,15 +130,12 @@
   <script src="script.js"></script>
   <script src="prod_spawner.js"></script>
   <script>
-    const rig = document.querySelector("#rig");
-    const sphere = document.querySelector("#collidable");
-    sphere.addEventListener("collide", function (e) {
-      if (e.detail.body.el === rig) {
-        console.log("Rig collided with the sphere!");
-        // You can emit a custom event here
-        rig.emit("collide-with-sphere");
-      }
-    });
-    console.log(sphere);
+  AFRAME.registerComponent('foo', {
+    init: function() {
+      this.el.addEventListener('collide', function(e) {
+        console.log('Player has collided with ', e.detail.body.el);
+      });
+    }
+  })
   </script>
 </html>
