@@ -1,6 +1,6 @@
 AFRAME.registerComponent("log-held-item", {
   init: function () {
-    const items = ["F28B82", "6AAB9C", "F4B400", "4DD0E1"]
+    let items = ["#F4B400", "#64B5F6"]
     function play() {
       var audio = new Audio(
         "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
@@ -8,6 +8,9 @@ AFRAME.registerComponent("log-held-item", {
       audio.play();
     }
     this.el.addEventListener("grab-start", (evt) => {
+      if (items.lenght > 0){
+        console.log("all items are grabbed")
+      }
       var color = evt.detail.target.components.material.attrValue.color
       console.log("Holding item:", color);
       
@@ -19,7 +22,7 @@ AFRAME.registerComponent("log-held-item", {
       else {
         console.log("wrong product")
       }
-      
+      console.log("${items.lenght} items remaining")
     });
   },
 });
