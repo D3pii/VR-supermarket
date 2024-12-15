@@ -9,7 +9,6 @@
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="script.js"></script>
     <script src="prod_spawner.js"></script>
-    <script src="sounds.js"></script>
   </head>
   <body>
     <a-scene>
@@ -23,7 +22,7 @@
         ></a-asset-item>
 
         <audio id="Finished" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184" preload="auto"></audio>
-        <audio id="Correct_item" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259" preload="auto"></audio>
+        <audio id="corrItem" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259" preload="auto"></audio>
       </a-assets>
       
       <a-entity
@@ -41,7 +40,11 @@
         log-camera-position
       >
         <!-- Camera for looking around -->
-        <a-entity id="camera" camera look-controls sound="src: #Finished; on: done"></a-entity>
+        <a-entity id="camera" camera look-controls ></a-entity>
+        <a-entity sound="src: #Finished; on: done"></a-entity>
+   
+        
+        
         <!-- Left Hand for grabbing objects -->
         <a-entity
           hand-controls="hand: left; handModelStyle: lowPoly; color: #ffcccc"
