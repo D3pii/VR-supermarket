@@ -9,7 +9,7 @@ Als het product op het boodschappenlijstje staat hoor je kort erna een geluidje.
 Als de boodschappenlijst leeg is krijg je een belletje te horen. en komt er een rode cirkel te verschijnen bij de kassa. loop hier naar toe en de route is afgelopen.
 
 ## huidige producten
-de spullen die je moet pakken 
+de spullen die je moet pakken zijn de **eerste twee producten** op de **bovensteplank** van het meest **linker schap** (licht groen)
 
 # Animatie
 de animatie zit rechts bij de poortjes. als je hier naar toe loopt draaien deze open en als je er door heen bent gelopen sluiten deze.
