@@ -1,4 +1,7 @@
 let items = ["#F4B400", "#64B5F6"];
+numbers = [1, 2, 3];
+numbersCopy = [...numbers];
+
 console.log(items)
 
 let GAME_DONE = false;

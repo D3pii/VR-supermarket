@@ -1,154 +1,161 @@
-AFRAME.registerComponent('manual-collision-open', {
-                init: function() {
-                    this.otherEntity = null;
-                    this.collisionThreshold = 1; // Adjust based on object sizes
+function playAudio(url) {
+  const audio = new Audio(url);
+  audio.play();
+}
 
-                    // Find the other collidable entity
-                    const scene = document.querySelector('a-scene');
-                    const entities = scene.querySelectorAll('[manual-collision-open]');
-                    for (let entity of entities) {
-                        if (entity !== this.el) {
-                            this.otherEntity = entity;
-                            break;
-                        }
-                    }
-                },
-                tick: function() {
-                    if (!this.otherEntity) return;
+AFRAME.registerComponent("manual-collision-open", {
+  init: function () {
+    this.otherEntity = null;
+    this.collisionThreshold = 1; // Adjust based on object sizes
 
-                    const myPosition = this.el.object3D.position;
-                    const otherPosition = this.otherEntity.object3D.position;
+    // Find the other collidable entity
+    const scene = document.querySelector("a-scene");
+    const entities = scene.querySelectorAll("[manual-collision-open]");
+    for (let entity of entities) {
+      if (entity !== this.el) {
+        this.otherEntity = entity;
+        break;
+      }
+    }
+  },
+  tick: function () {
+    if (!this.otherEntity) return;
 
-                    // Calculate distance between objects
-                    const distance = Math.sqrt(
-                        Math.pow(myPosition.x - otherPosition.x, 2) +
-                        Math.pow(myPosition.y - otherPosition.y, 2) +
-                        Math.pow(myPosition.z - otherPosition.z, 2)
-                    );
+    const myPosition = this.el.object3D.position;
+    const otherPosition = this.otherEntity.object3D.position;
 
-                    // Check for collision
-                    if (distance < this.collisionThreshold) {
-                        this.el.emit("open")
-                    }
-                }
-            });
+    // Calculate distance between objects
+    const distance = Math.sqrt(
+      Math.pow(myPosition.x - otherPosition.x, 2) +
+        Math.pow(myPosition.y - otherPosition.y, 2) +
+        Math.pow(myPosition.z - otherPosition.z, 2)
+    );
 
-AFRAME.registerComponent('manual-collision-close', {
-                init: function() {
-                    this.otherEntity = null;
-                    this.collisionThreshold = 1; // Adjust based on object sizes
+    // Check for collision
+    if (distance < this.collisionThreshold) {
+      this.el.emit("open");
+    }
+  },
+});
 
-                    // Find the other collidable entity
-                    const scene = document.querySelector('a-scene');
-                    const entities = scene.querySelectorAll('[manual-collision-close]');
-                    for (let entity of entities) {
-                        if (entity !== this.el) {
-                            this.otherEntity = entity;
-                            break;
-                        }
-                    }
-                },
-                tick: function() {
-                    if (!this.otherEntity) return;
+AFRAME.registerComponent("manual-collision-close", {
+  init: function () {
+    this.otherEntity = null;
+    this.collisionThreshold = 1; // Adjust based on object sizes
 
-                    const myPosition = this.el.object3D.position;
-                    const otherPosition = this.otherEntity.object3D.position;
+    // Find the other collidable entity
+    const scene = document.querySelector("a-scene");
+    const entities = scene.querySelectorAll("[manual-collision-close]");
+    for (let entity of entities) {
+      if (entity !== this.el) {
+        this.otherEntity = entity;
+        break;
+      }
+    }
+  },
+  tick: function () {
+    if (!this.otherEntity) return;
 
-                    // Calculate distance between objects
-                    const distance = Math.sqrt(
-                        Math.pow(myPosition.x - otherPosition.x, 2) +
-                        Math.pow(myPosition.y - otherPosition.y, 2) +
-                        Math.pow(myPosition.z - otherPosition.z, 2)
-                    );
+    const myPosition = this.el.object3D.position;
+    const otherPosition = this.otherEntity.object3D.position;
 
-                    // Check for collision
-                    if (distance < this.collisionThreshold) {
-                        this.el.emit("close")
-                    }
-                }
-            });
+    // Calculate distance between objects
+    const distance = Math.sqrt(
+      Math.pow(myPosition.x - otherPosition.x, 2) +
+        Math.pow(myPosition.y - otherPosition.y, 2) +
+        Math.pow(myPosition.z - otherPosition.z, 2)
+    );
 
+    // Check for collision
+    if (distance < this.collisionThreshold) {
+      this.el.emit("close");
+    }
+  },
+});
 
-let hitted = false
+let hitted = false;
 
 const Linker_poortje = document.querySelector("#linker_poortje");
 const Rechter_poortje = document.querySelector("#rechter_poortje");
 
+document.addEventListener("open", () => {
+  if (!hitted) {
+    hitted = true;
+    Linker_poortje.setAttribute("rotation", "0 90 0");
+    Linker_poortje.setAttribute("position", "33.88 0 4.4");
+    Rechter_poortje.setAttribute("rotation", "0 -90 0");
+    Rechter_poortje.setAttribute("position", "-3 0 -41");
 
-document.addEventListener("open", () =>{
-  if (!hitted){
-    hitted = true
-    Linker_poortje.setAttribute("rotation", "0 90 0")
-    Linker_poortje.setAttribute("position", "33.88 0 4.4")
-    Rechter_poortje.setAttribute("rotation", "0 -90 0")
-    Rechter_poortje.setAttribute("position", "-3 0 -41")
-    
-    console.log("opened gate")
+    console.log("opened gate");
+    kassa_klaar = false;
   }
-})
+});
 
-document.addEventListener("close", () =>{
-  if (hitted){
-    hitted = false
-    Linker_poortje.setAttribute("rotation", "0 0 0")
-    Linker_poortje.setAttribute("position", "0 0 0")
-    Rechter_poortje.setAttribute("rotation", "0 0 0")
-    Rechter_poortje.setAttribute("position", "0 0 0")
-    
-    console.log("closed gate")
+document.addEventListener("close", () => {
+  if (hitted) {
+    hitted = false;
+    Linker_poortje.setAttribute("rotation", "0 0 0");
+    Linker_poortje.setAttribute("position", "0 0 0");
+    Rechter_poortje.setAttribute("rotation", "0 0 0");
+    Rechter_poortje.setAttribute("position", "0 0 0");
+
+    console.log("closed gate");
   }
-})
+});
 
+let kassa_klaar = false;
 
-AFRAME.registerComponent('manual-collision-kassa', {
-                init: function() {
-                    this.otherEntity = null;
-                    this.collisionThreshold = 2; // Adjust based on object sizes
+AFRAME.registerComponent("manual-collision-kassa", {
+  init: function () {
+    this.otherEntity = null;
+    this.collisionThreshold = 2; // Adjust based on object sizes
 
-                    // Find the other collidable entity
-                    const scene = document.querySelector('a-scene');
-                    const entities = scene.querySelectorAll('[manual-collision-kassa]');
-                    for (let entity of entities) {
-                        if (entity !== this.el) {
-                            this.otherEntity = entity;
-                            break;
-                        }
-                    }
-                },
-                tick: function() {
-                    if (!this.otherEntity) return;
+    // Find the other collidable entity
+    const scene = document.querySelector("a-scene");
+    const entities = scene.querySelectorAll("[manual-collision-kassa]");
+    for (let entity of entities) {
+      if (entity !== this.el) {
+        this.otherEntity = entity;
+        break;
+      }
+    }
+  },
+  tick: function () {
+    if (!this.otherEntity) return;
 
-                    const myPosition = this.el.object3D.position;
-                    const otherPosition = this.otherEntity.object3D.position;
+    const myPosition = this.el.object3D.position;
+    const otherPosition = this.otherEntity.object3D.position;
 
-                    // Calculate distance between objects
-                    const distance = Math.sqrt(
-                        Math.pow(myPosition.x - otherPosition.x, 2) +
-                        Math.pow(myPosition.y - otherPosition.y, 2) +
-                        Math.pow(myPosition.z - otherPosition.z, 2)
-                    );
+    // Calculate distance between objects
+    const distance = Math.sqrt(
+      Math.pow(myPosition.x - otherPosition.x, 2) +
+        Math.pow(myPosition.y - otherPosition.y, 2) +
+        Math.pow(myPosition.z - otherPosition.z, 2)
+    );
 
-                    // Check for collision
-                    if (distance < this.collisionThreshold) {
-                        this.el.emit("kassa")
-                    }
-                }
-            });
+    // Check for collision
+    if (distance < this.collisionThreshold) {
+      this.el.emit("kassa");
+    }
+  },
+});
 const kassa = document.querySelector("#collidable-kassa");
 
-document.addEventListener("done", () =>{
-  kassa.setAttribute("animation", "property: opacity; from:0.2; to:0.75; dur:1000; loop:true; easing:linear")
+document.addEventListener("done", () => {
+  kassa.setAttribute(
+    "animation",
+    "property: opacity; from:0.2; to:0.75; dur:1000; loop:true; easing:linear"
+  );
+});
 
-})
-
-
-
-document.addEventListener("kassa", () =>{
-  console.log("finished game")
-
-})
-
-
-
-
-
+document.addEventListener("kassa", () => {
+  if (!kassa_klaar) {
+    kassa_klaar = true;
+    console.log("finished game");
+    kassa.removeAttribute("animation");
+    kassa.setAttribute("opacity", "0")
+    playAudio(
+      "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-positive-230572.mp3?v=1734300188509"
+    );
+  }
+});
