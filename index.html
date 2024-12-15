@@ -9,16 +9,6 @@
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="script.js"></script>
     <script src="prod_spawner.js"></script>
-    <script>
-      const cameraRig = document.querySelector("#rig");
-      document
-        .querySelector("#right-hand")
-        .addEventListener("thumbstickmoved", function (evt) {
-          console.log(evt);
-          const { x } = evt.detail;
-          cameraRig.object3D.rotation.y -= x * 0.05;
-        });
-    </script>
   </head>
   <body>
     <a-scene>
@@ -75,6 +65,7 @@
           hand-controls="hand: right; handModelStyle: lowPoly; color: #ccccff"
           sphere-collider="objects:.pakken"
           super-hands
+          thumbstick-logging
         ></a-entity>
       </a-entity>
 

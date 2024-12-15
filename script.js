@@ -1,9 +1,19 @@
 let items = ["#F4B400", "#64B5F6"];
 let GAME_DONE = false;
 
-AFRAME.registerComponent("rotation", {
+AFRAME.registerComponent("thumbstick-logging", {
   init: function () {
-    this.el.addEventListener("grab-start", (evt) => {});
+    this.el.addEventListener("thumbstickmoved", this.logThumbstick);
+    const cameraRig = document.querySelector("#rig");
+    console.log(cameraRig);
+  },
+  logThumbstick: function (evt) {
+    if (evt.detail.x < -0.95) {
+      console.log("LEFT");
+    }
+    if (evt.detail.x > 0.95) {
+      console.log("RIGHT");
+    }
   },
 });
 
