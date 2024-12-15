@@ -42,13 +42,13 @@
         rotation="0 -90 0"
         scale="0.5 .5 .5"
       >
-        <a-entity gltf-model="#left_barrier"></a-entity>
-        <a-entity gltf-model="#right_barrier"></a-entity>
+        <a-entity gltf-model="#left_barrier" id="linker_poortje"></a-entity>
+        <a-entity gltf-model="#right_barrier" id="rechter_poortje" rotation= "0 -90 0" position="aw.88 0 4.4"></a-entity>
       </a-entity>
 
-      <!-- sphere standing before the gate-->
+      <!-- sphere standing before the gate (to open the gate)-->
       <a-sphere 
-        position="12 1 -5"
+        position="12 1 -4"
         radius="2"
         color="#89cff0"
         opacity="0.1"
@@ -56,13 +56,13 @@
         id="collidable-open"
       ></a-sphere>
       
-      
+      <!-- sphere standing after the gate (to close the gate) -->
       <a-sphere 
-        position="12 1 -6"
+        position="12 1 -8"
         radius="2"
         color="tomato"
-        opacity="1"
-        manual-collision-open
+        opacity=".1"
+        manual-collision-close
         id="collidable-closed"
       ></a-sphere>
 

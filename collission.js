@@ -71,13 +71,18 @@ AFRAME.registerComponent('manual-collision-close', {
 
 let hitted = false
 
-
+const Linker_poortje = document.querySelector("#linker_poortje");
+const Rechter_poortje = document.querySelector("#rechter_poortje");
 
 
 
 document.addEventListener("open", () =>{
   if (!hitted){
     hitted = true
+    Linker_poortje.setAttribute("rotation", "0 90 0")
+    Linker_poortje.setAttribute("position", "33.88 0 4.4")
     console.log("hit")
   }
 })
+
+
