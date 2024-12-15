@@ -1,10 +1,15 @@
 let items = ["#F4B400", "#64B5F6"];
-let GAME_DONE = false
+let GAME_DONE = false;
+
+AFRAME.registerComponent("rotation", {
+  init: function () {
+    this.el.addEventListener("grab-start", (evt) => {});
+  },
+});
 
 AFRAME.registerComponent("log-held-item", {
   init: function () {
     this.el.addEventListener("grab-start", (evt) => {
-      
       var color = evt.detail.target.components.material.attrValue.color;
       console.log("Holding item:", color);
 
@@ -14,16 +19,15 @@ AFRAME.registerComponent("log-held-item", {
       } else {
         console.log("wrong product");
       }
-      
+
       console.log(`${items.length} items remaining`);
-      
+
       if (items.length == 0) {
-        
-      console.log("all items are grabbed");
-       if (!GAME_DONE){
-        this.el.emit("done");
-        GAME_DONE = true
-       }
+        console.log("all items are grabbed");
+        if (!GAME_DONE) {
+          this.el.emit("done");
+          GAME_DONE = true;
+        }
         return;
       }
     });
