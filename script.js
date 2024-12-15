@@ -58,6 +58,8 @@ AFRAME.registerComponent("log-held-item", {
   },
 });
 
+
+// nice to have addons
 AFRAME.registerComponent("log-camera-position", {
   init: function () {
     var self = this;
