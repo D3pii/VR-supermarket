@@ -1,9 +1,8 @@
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
-  
-  
-  
-  
-  
+ 
   // Function to create and append boxes
   function createBoxes(containerId, count, color) {
     const container = document.querySelector(containerId); // Get the scene element
