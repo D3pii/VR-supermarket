@@ -157,5 +157,6 @@ document.addEventListener("kassa", () => {
     playAudio(
       "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-positive-230572.mp3?v=1734300188509"
     );
+    this.el.emit("reset")
   }
 });

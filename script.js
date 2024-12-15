@@ -1,10 +1,9 @@
 let items = ["#F4B400", "#64B5F6"];
-numbers = [1, 2, 3];
-numbersCopy = [...numbers];
-
-console.log(items)
-
+let itemsCopy = [...items];
 let GAME_DONE = false;
+console.log(itemsCopy)
+
+
 
 function playAudio(url) {
   const audio = new Audio(url);
@@ -36,17 +35,17 @@ AFRAME.registerComponent("log-held-item", {
       }
       
       
-      if (items.includes(color)) {
+      if (itemsCopy.includes(color)) {
         console.log("Product should be grabbed");
-        items = items.filter((item) => item !== color);
+        itemsCopy = itemsCopy.filter((item) => item !== color);
         playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259")
       } else {
         console.log("wrong product");
       }
 
-      console.log(`${items.length} items remaining`);
+      console.log(`${itemsCopy.length} items remaining`);
 
-      if (items.length == 0) {
+      if (itemsCopy.length == 0) {
         console.log("all items are grabbed");
         
         if (!GAME_DONE) {
