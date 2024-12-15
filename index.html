@@ -7,33 +7,10 @@
     <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@6.1.1/dist/aframe-extras.controls.min.js"></script>
     <script src="https://unpkg.com/super-hands@3.0.3/dist/super-hands.min.js"></script>
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
-    <script src="script.js"></script>
-    <script src="prod_spawner.js"></script>
-
-    <script>
-      // Listen for the 'collided' event triggered by the sphere colliding with #rig
-      document
-        .querySelector("#collidable")
-        .addEventListener("collided", function () {
-          console.log("The sphere collided with the rig!");
-          // Emit a custom event
-          document
-            .querySelector("a-scene")
-            .emit("custom-collision-event", {
-              detail: "Collision Detected with rig",
-            });
-        });
-
-      // Listen for the custom event
-      document
-        .querySelector("a-scene")
-        .addEventListener("custom-collision-event", function (e) {
-          console.log(e.detail); // 'Collision Detected with rig'
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/gh/deltaluca/aframe-physics-system@latest/dist/aframe-physics-system.min.js"></script>
   </head>
   <body>
-    <a-scene physics="driver: cannon;">
+    <a-scene obb-collider="showColliders: true">
       <a-sky color="#ECECEC"></a-sky>
 
       <a-assets>
@@ -57,6 +34,7 @@
         radius="2"
         color="#89cff0"
         opacity="0.1"
+        obb-collider
         static-body="shape: sphere"
         id="collidable"
         collision="trigger: true; event: collided; target: #rig;"
@@ -145,4 +123,19 @@
       </a-entity>
     </a-scene>
   </body>
+
+  <script src="script.js"></script>
+  <script src="prod_spawner.js"></script>
+  <script>
+    const rig = document.querySelector("#rig");
+    const sphere = document.querySelector("#collidable");
+    sphere.addEventListener("collide", function (e) {
+      if (e.detail.body.el === rig) {
+        console.log("Rig collided with the sphere!");
+        // You can emit a custom event here
+        rig.emit("collide-with-sphere");
+      }
+    });
+    console.log(sphere);
+  </script>
 </html>
