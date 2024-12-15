@@ -1,5 +1,13 @@
 let items = ["#F4B400", "#64B5F6"];
+console.log(items)
+
 let GAME_DONE = false;
+
+function playAudio(url) {
+  const audio = new Audio(url);
+  audio.play();
+}
+
 
 AFRAME.registerComponent("thumbstick-logging", {
   init: function () {
@@ -20,6 +28,7 @@ AFRAME.registerComponent("log-held-item", {
       if (items.includes(color)) {
         console.log("Product should be grabbed");
         items = items.filter((item) => item !== color);
+        playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259")
       } else {
         console.log("wrong product");
       }
@@ -28,8 +37,11 @@ AFRAME.registerComponent("log-held-item", {
 
       if (items.length == 0) {
         console.log("all items are grabbed");
+        
         if (!GAME_DONE) {
+          console.log("emitted done")
           this.el.emit("done");
+          playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184")
           GAME_DONE = true;
         }
         return;

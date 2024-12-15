@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  
+  
+  
+  
+  
   // Function to create and append boxes
   function createBoxes(containerId, count, color) {
     const container = document.querySelector(containerId); // Get the scene element
@@ -29,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.setAttribute("height", "0.45");
       box.setAttribute("color", `#${color}`);
       box.setAttribute("grabbable", ""); //a Add grabbable attribute
-      box.setAttribute("opacity", "1"); // 0 = invisible
+      box.setAttribute("opacity", "0"); // 0 = invisible
       box.setAttribute("log-held-item", "")
       box.setAttribute("class", "pakken")
       
