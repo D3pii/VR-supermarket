@@ -9,6 +9,28 @@
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="script.js"></script>
     <script src="prod_spawner.js"></script>
+
+    <script>
+      // Listen for the 'collided' event triggered by the sphere colliding with #rig
+      document
+        .querySelector("#collidable")
+        .addEventListener("collided", function () {
+          console.log("The sphere collided with the rig!");
+          // Emit a custom event
+          document
+            .querySelector("a-scene")
+            .emit("custom-collision-event", {
+              detail: "Collision Detected with rig",
+            });
+        });
+
+      // Listen for the custom event
+      document
+        .querySelector("a-scene")
+        .addEventListener("custom-collision-event", function (e) {
+          console.log(e.detail); // 'Collision Detected with rig'
+        });
+    </script>
   </head>
   <body>
     <a-scene physics="driver: cannon;">
@@ -20,17 +42,6 @@
           src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/lowpoly_supermarket_1k.glb?v=1729451231789"
           preload="true"
         ></a-asset-item>
-
-        <audio
-          id="Finished"
-          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
-          preload="auto"
-        ></audio>
-        <audio
-          id="corrItem"
-          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259"
-          preload="auto"
-        ></audio>
       </a-assets>
 
       <a-entity
@@ -38,13 +49,24 @@
         position="2.55 0 -15"
         rotation="0 -90 0"
         scale="0.5 .5 .5"
-      ></a-entity>
+      >
+      </a-entity>
+
+      <a-sphere
+        position="12 1 -5"
+        radius="2"
+        color="#89cff0"
+        opacity="0.1"
+        static-body="shape: sphere"
+        id="collidable"
+        collision="trigger: true; event: collided; target: #rig;"
+      ></a-sphere>
 
       <a-entity
         id="rig"
         movement-controls="fly: false; speed: 0.1; constrainToNavMesh: false"
         position="0 1 1.5"
-        rotation= "0 0 0"
+        rotation="0 0 0"
         right-joystick-rotation
         log-camera-position
       >
