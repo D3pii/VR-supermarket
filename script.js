@@ -1,5 +1,9 @@
 let items = ["#F4B400", "#64B5F6"];
 
+
+
+
+
 function play() {
   var audio = new Audio(
     "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
@@ -25,6 +29,7 @@ AFRAME.registerComponent("log-held-item", {
       if (items.includes(color)) {
         console.log("Product should be grabbed");
         items = items.filter((item) => item !== color);
+        this.el.emit("correct_item");
       } else {
         console.log("wrong product");
       }

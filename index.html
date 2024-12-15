@@ -21,7 +21,8 @@
           preload="true"
         ></a-asset-item>
 
-        <audio id="sound_effect" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184" preload="auto"></audio>
+        <audio id="Finished" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184" preload="auto"></audio>
+        <audio id="Correct_item" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259" preload="auto"></audio>
       </a-assets>
       
       <a-entity
@@ -39,8 +40,8 @@
         log-camera-position
       >
         <!-- Camera for looking around -->
-        <a-entity camera look-controls  sound="src: #sound_effect; on: done"></a-entity>
-
+        <a-entity camera look-controls sound="src: #Finished; on: done"></a-entity>
+        <a-entity> sound="src: #Correct_item; on: correct_item"</a-entity>
         <!-- Left Hand for grabbing objects -->
         <a-entity
           hand-controls="hand: left; handModelStyle: lowPoly; color: #ffcccc"
