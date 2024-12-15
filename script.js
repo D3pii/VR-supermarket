@@ -14,7 +14,7 @@ function sleep(ms) {
 }
 
 
-AFRAME.registerComponent("thumbstick-logging", {
+AFRAME.registerComponent("thumbstick-rotating", {
   init: function () {
     this.el.addEventListener("thumbstickmoved", this.logThumbstick);
   },

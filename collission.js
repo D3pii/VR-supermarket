@@ -1,8 +1,11 @@
+
+// herhaling van functie omdat ik niet weet hoe JS scope zit met functies enzo
 function playAudio(url) {
   const audio = new Audio(url);
   audio.play();
 }
 
+// 3 maal vrijwel iedentieke component maar moet net wat anders telkens
 AFRAME.registerComponent("manual-collision-open", {
   init: function () {
     this.otherEntity = null;
@@ -72,6 +75,8 @@ AFRAME.registerComponent("manual-collision-close", {
     }
   },
 });
+
+
 
 let hitted = false;
 
@@ -152,8 +157,8 @@ document.addEventListener("kassa", () => {
   if (!kassa_klaar) {
     kassa_klaar = true;
     console.log("finished game");
-    kassa.removeAttribute("animation");
-    kassa.setAttribute("opacity", "0")
+    kassa.removeAttribute("animation"); // verwijder animatie
+    kassa.setAttribute("opacity", "0") // anders blijft de bal/cirkel staan
     playAudio(
       "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-positive-230572.mp3?v=1734300188509"
     );

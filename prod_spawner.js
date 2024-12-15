@@ -1,6 +1,3 @@
-
-
-
 document.addEventListener("DOMContentLoaded", () => {
  
   // Function to create and append boxes
@@ -14,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.setAttribute("height", ".5");
       box.setAttribute("depth", "0.15");
       box.setAttribute("color", `#${color}`);
-      box.setAttribute("grabbable", ""); // Add grabbable attribute
+      box.setAttribute("grabbable", ""); // maak het pakbaar
       box.setAttribute("opacity", "0");
       box.setAttribute("log-held-item", "")
       box.setAttribute("class", "pakken")
@@ -32,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.setAttribute("radius", "0.05");
       box.setAttribute("height", "0.45");
       box.setAttribute("color", `#${color}`);
-      box.setAttribute("grabbable", ""); //a Add grabbable attribute
+      box.setAttribute("grabbable", ""); 
       box.setAttribute("opacity", "0"); // 0 = invisible
       box.setAttribute("log-held-item", "")
       box.setAttribute("class", "pakken")
@@ -71,11 +68,4 @@ document.addEventListener("DOMContentLoaded", () => {
     createCylinder("#groene-flessen3", 8, "7986CB");
   }
 });
-/*
 
-
-
-
-
-
-*/

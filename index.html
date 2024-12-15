@@ -13,7 +13,7 @@
     
   </head>
   <body>
-    <a-scene obb-collider="showColliders: true">
+    <a-scene>
       <a-sky color="#ECECEC"></a-sky>
 
       <a-assets>
@@ -45,7 +45,7 @@
         <a-entity gltf-model="#left_barrier" id="linker_poortje"></a-entity>
         <a-entity gltf-model="#right_barrier" id="rechter_poortje"></a-entity>
       </a-entity>
-
+      <a-entity>
       <!-- sphere standing before the gate (to open the gate)-->
       <a-sphere
         position="12 1 -4"
@@ -66,7 +66,7 @@
         id="collidable-closed"
       ></a-sphere>
 
-      <!-- kassa -->
+      <!-- kassa bal -->
       <a-sphere
         position="-1.5 2 -8"
         radius="1"
@@ -75,6 +75,8 @@
         manual-collision-kassa
         id="collidable-kassa"
       ></a-sphere>
+        
+        </a-entity>
 
       <!-- blok animatie voor als de poortjes openen niet voldoende is -->
       <a-box
@@ -111,7 +113,7 @@
           hand-controls="hand: right; handModelStyle: lowPoly; color: #ccccff"
           sphere-collider="objects:.pakken"
           super-hands
-          thumbstick-logging
+          thumbstick-rotating
         ></a-entity>
       </a-entity>
 
@@ -168,7 +170,9 @@
         </a-entity>
       </a-entity>
     </a-scene>
-    <script src="collission.js"></script>
+    
+    
+    <script src="collission.js"></script> <!--  deze als laatste inladen want anders werkt het niet-->
   </body>
 
   
