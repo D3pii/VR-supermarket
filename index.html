@@ -8,9 +8,7 @@
     <script src="https://unpkg.com/super-hands@3.0.3/dist/super-hands.min.js"></script>
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/deltaluca/aframe-physics-system@latest/dist/aframe-physics-system.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.2/dist/aframe-extras.min.js"></script>
-    <script src="https://unpkg.com/aframe-aabb-collider-component@3.2.2/dist/aframe-aabb-collider-component.min.js"></script>
-  </head>
+
   <body>
     <a-scene obb-collider="showColliders: true">
       <a-sky color="#ECECEC"></a-sky>
@@ -37,9 +35,8 @@
         color="#89cff0"
         opacity="0.1"
         obb-collider
-        static-body="shape: sphere"
+        static-body
         id="collidable"
-        collision="trigger: true; event: collided; target: #rig;"
       ></a-sphere>
 
       <a-entity
@@ -49,10 +46,6 @@
         rotation="0 0 0"
         right-joystick-rotation
         log-camera-position
-        kinematic-body
-        foo
-        sphere-collider=""
-        aabb-collider="objects: #collidable"
       >
         <!-- Camera for looking around -->
         <a-entity id="camera" camera look-controls></a-entity>
@@ -133,16 +126,10 @@
   <script src="script.js"></script>
   <script src="prod_spawner.js"></script>
   <script>
-    AFRAME.registerComponent("foo", {
-      init: function () {
-        this.el.addEventListener("hitstart", (e) => {
-          console.log(e);
-        });
-        this.el.addEventListener("hitend", (e) => {
-          console.log("hitend");
-          console.log(e);
-        });
-      },
-    });
+    var camera = document.querySelector('#rig');
+camera.addEventListener('collide', function(e) {
+  console.log('Camera collided with', e.detail.body.el);
+});
+
   </script>
 </html>
