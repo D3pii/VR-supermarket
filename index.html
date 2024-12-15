@@ -8,7 +8,9 @@
     <script src="https://unpkg.com/super-hands@3.0.3/dist/super-hands.min.js"></script>
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/deltaluca/aframe-physics-system@latest/dist/aframe-physics-system.min.js"></script>
-
+    <script src="script.js"></script>
+    <script src="prod_spawner.js"></script>
+  </head>
   <body>
     <a-scene obb-collider="showColliders: true">
       <a-sky color="#ECECEC"></a-sky>
@@ -122,14 +124,4 @@
       </a-entity>
     </a-scene>
   </body>
-
-  <script src="script.js"></script>
-  <script src="prod_spawner.js"></script>
-  <script>
-    var camera = document.querySelector('#rig');
-camera.addEventListener('collide', function(e) {
-  console.log('Camera collided with', e.detail.body.el);
-});
-
-  </script>
 </html>
