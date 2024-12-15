@@ -4,16 +4,10 @@ let GAME_DONE = false;
 AFRAME.registerComponent("thumbstick-logging", {
   init: function () {
     this.el.addEventListener("thumbstickmoved", this.logThumbstick);
-    const cameraRig = document.querySelector("#rig");
-    console.log(cameraRig);
   },
   logThumbstick: function (evt) {
-    if (evt.detail.x < -0.95) {
-      console.log("LEFT");
-    }
-    if (evt.detail.x > 0.95) {
-      console.log("RIGHT");
-    }
+    const cameraRig = document.querySelector("#rig");
+    cameraRig.object3D.rotation.y -= evt.detail.x * 0.05;
   },
 });
 
