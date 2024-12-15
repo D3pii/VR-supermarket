@@ -18,9 +18,23 @@
       <a-assets>
         <a-asset-item
           id="supermarkt"
-          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/SHOP_NO_BARRIER.glb?v=1734291437443"
+          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/SHOP_NO_BARRIER.glb?v=1734292167923"
           preload="true"
         ></a-asset-item>
+        
+         <a-asset-item
+          id="left_barrier"
+          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/SHOP_LEFT_BARRIER.glb?v=1734291449377"
+          preload="true"
+        ></a-asset-item>
+        
+        <a-asset-item
+          id="right_barrier"
+          src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/SHOP_RIGHT_BARRIER.glb?v=1734291446391"
+          preload="true"
+        ></a-asset-item>
+        
+        
       </a-assets>
 
       <a-entity
@@ -29,6 +43,11 @@
         rotation="0 -90 0"
         scale="0.5 .5 .5"
       >
+        
+        
+        <a-entity gltf-model="#left_barrier"></a-entity>
+        <a-entity gltf-model="#right_barrier"></a-entity>
+        
       </a-entity>
 
       <a-sphere
