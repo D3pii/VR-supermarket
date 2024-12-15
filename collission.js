@@ -1,4 +1,3 @@
-
 // herhaling van functie omdat ik niet weet hoe JS scope zit met functies enzo
 function playAudio(url) {
   const audio = new Audio(url);
@@ -76,8 +75,6 @@ AFRAME.registerComponent("manual-collision-close", {
   },
 });
 
-
-
 let hitted = false;
 
 const Linker_poortje = document.querySelector("#linker_poortje");
@@ -154,14 +151,14 @@ document.addEventListener("done", () => {
 });
 
 document.addEventListener("kassa", () => {
-  if (!kassa_klaar) {
-    kassa_klaar = true;
-    console.log("finished game");
-    kassa.removeAttribute("animation"); // verwijder animatie
-    kassa.setAttribute("opacity", "0") // anders blijft de bal/cirkel staan
-    playAudio(
-      "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-positive-230572.mp3?v=1734300188509"
-    );
-    this.el.emit("reset")
-  }
+  if (kassa_klaar) return;
+
+  kassa_klaar = true;
+  console.log("finished game");
+  kassa.removeAttribute("animation"); // verwijder animatie
+  kassa.setAttribute("opacity", "0"); // anders blijft de bal/cirkel staan
+  playAudio(
+    "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-positive-230572.mp3?v=1734300188509"
+  );
+  this.el.emit("reset");
 });

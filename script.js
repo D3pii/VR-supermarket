@@ -1,18 +1,15 @@
 let items = ["#F4B400", "#64B5F6"];
 let itemsCopy = [...items];
 let GAME_DONE = false;
-console.log(itemsCopy)
-
-
+console.log(itemsCopy);
 
 function playAudio(url) {
   const audio = new Audio(url);
   audio.play();
 }
 function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
-
 
 AFRAME.registerComponent("thumbstick-rotating", {
   init: function () {
@@ -29,16 +26,17 @@ AFRAME.registerComponent("log-held-item", {
     this.el.addEventListener("grab-start", (evt) => {
       var color = evt.detail.target.components.material.attrValue.color;
       console.log("Holding item:", color);
-      
-      if (GAME_DONE){
-        return
+
+      if (GAME_DONE) {
+        return; // hierdoor kan je nog meer producten pakken zonder dat je te veel geluid in je oren krijgt
       }
-      
-      
+
       if (itemsCopy.includes(color)) {
         console.log("Product should be grabbed");
         itemsCopy = itemsCopy.filter((item) => item !== color);
-        playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259")
+        playAudio(
+          "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/notification-beep-229154.mp3?v=1734273991259"
+        );
       } else {
         console.log("wrong product");
       }
@@ -47,19 +45,20 @@ AFRAME.registerComponent("log-held-item", {
 
       if (itemsCopy.length == 0) {
         console.log("all items are grabbed");
-        
-        if (!GAME_DONE) {
-          console.log("emitted done");
-          this.el.emit("done");
-          sleep(5000);
-          playAudio("https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184");
-          GAME_DONE = true;
-        }
+
+        if (GAME_DONE) return;
+
+        console.log("emitted done");
+        this.el.emit("done");
+        sleep(5000);
+        playAudio(
+          "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
+        );
+        GAME_DONE = true;
       }
     });
   },
 });
-
 
 // nice to have addons
 AFRAME.registerComponent("log-camera-position", {

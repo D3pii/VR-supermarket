@@ -45,46 +45,51 @@
         <a-entity gltf-model="#left_barrier" id="linker_poortje"></a-entity>
         <a-entity gltf-model="#right_barrier" id="rechter_poortje"></a-entity>
       </a-entity>
-      <a-entity>
-      <!-- sphere standing before the gate (to open the gate)-->
-      <a-sphere
-        position="12 1 -4"
-        radius="2"
-        color="#89cff0"
-        opacity="0"
-        manual-collision-open
-        id="collidable-open"
-      ></a-sphere>
-
-      <!-- sphere standing after the gate (to close the gate) -->
-      <a-sphere
-        position="12 1 -8"
-        radius="2"
-        color="tomato"
-        opacity="0"
-        manual-collision-close
-        id="collidable-closed"
-      ></a-sphere>
-
-      <!-- kassa bal -->
-      <a-sphere
-        position="-1.5 2 -8"
-        radius="1"
-        color="tomato"
-        opacity="0"
-        manual-collision-kassa
-        id="collidable-kassa"
-      ></a-sphere>
-        
-        </a-entity>
-
-      <!-- blok animatie voor als de poortjes openen niet voldoende is -->
+      
+       <!-- blok animatie voor als de poortjes openen niet voldoende is -->
       <a-box
         position="-0.5 0.15 -3.4"
         scale="0.5 .5 .5"
         animation="property: position; from: -0.5 0.15 -3.4; to: 11.75 0.15 -3.4; dur:6000; easing:linear; loop:true"
       ></a-box>
+      
+      
+      <!-- entity zodat je het kan folden in de editor -->
+      <a-entity> 
+              <!-- sphere standing before the gate (to open the gate)-->
+              <a-sphere
+                position="12 1 -4"
+                radius="2"
+                color="#89cff0"
+                opacity="0"
+                manual-collision-open
+                id="collidable-open"
+              ></a-sphere>
 
+              <!-- sphere standing after the gate (to close the gate) -->
+              <a-sphere
+                position="12 1 -8"
+                radius="2"
+                color="tomato"
+                opacity="0"
+                manual-collision-close
+                id="collidable-closed"
+              ></a-sphere>
+
+              <!-- kassa bal -->
+              <a-sphere
+                position="-1.5 2 -8"
+                radius="1"
+                color="tomato"
+                opacity="0"
+                manual-collision-kassa
+                id="collidable-kassa"
+              ></a-sphere>
+        
+        </a-entity>
+
+     
+      <!--  camera rig-->
       <a-entity
         id="rig"
         movement-controls="fly: false; speed: 0.1; constrainToNavMesh: false"
@@ -116,7 +121,9 @@
           thumbstick-rotating
         ></a-entity>
       </a-entity>
-
+        
+      
+      <!-- kan je makkelijk dingen grouperen-->
       <a-entity id="producten">
         <!--donker groene schap-->
         <a-entity id="donkergroene schap">
@@ -174,6 +181,4 @@
     
     <script src="collission.js"></script> <!--  deze als laatste inladen want anders werkt het niet-->
   </body>
-
-  
 </html>
