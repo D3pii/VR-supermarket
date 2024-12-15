@@ -1,6 +1,6 @@
 AFRAME.registerComponent("log-held-item", {
   init: function () {
-    let items = ["F28B82", "6AAB9C", "F4B400", "4DD0E1"]
+    const items = ["F28B82", "6AAB9C", "F4B400", "4DD0E1"]
     function play() {
       var audio = new Audio(
         "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
@@ -11,8 +11,13 @@ AFRAME.registerComponent("log-held-item", {
       var color = evt.detail.target.components.material.attrValue.color
       console.log("Holding item:", color);
       
-      if (items.con){
-        
+      if (items.includes(color)){
+        console.log("Product should be grabbed")
+        items = items.filter(item => item !== color)
+        console.log(items)
+      }
+      else {
+        console.log("wrong product")
       }
       
     });
