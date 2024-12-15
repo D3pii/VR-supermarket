@@ -9,6 +9,7 @@
     <script src="https://unpkg.com/aframe-physics-system@1.4.0/dist/aframe-physics-system.min.js"></script>
     <script src="script.js"></script>
     <script src="prod_spawner.js"></script>
+    <script src="sounds.js"></script>
   </head>
   <body>
     <a-scene>
@@ -40,8 +41,7 @@
         log-camera-position
       >
         <!-- Camera for looking around -->
-        <a-entity camera look-controls sound="src: #Finished; on: done"></a-entity>
-        <a-entity> sound="src: #Correct_item; on: correct_item"</a-entity>
+        <a-entity id="camera" camera look-controls sound="src: #Finished; on: done"></a-entity>
         <!-- Left Hand for grabbing objects -->
         <a-entity
           hand-controls="hand: left; handModelStyle: lowPoly; color: #ffcccc"
