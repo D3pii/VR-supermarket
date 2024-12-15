@@ -42,7 +42,11 @@
         rotation="0 -90 0"
         scale="0.5 .5 .5"
       >
-        <a-entity gltf-model="#left_barrier" animation="property: rotation; to: 0 90 0; dur: 2000; easing: linear; loop: true"></a-entity>
+        <a-entity
+          gltf-model="#left_barrier"
+           rotation="0 90 0"
+                  position="">
+        </a-entity>
         <a-entity gltf-model="#right_barrier"></a-entity>
       </a-entity>
 
@@ -84,7 +88,6 @@
           thumbstick-logging
         ></a-entity>
       </a-entity>
-
     </a-scene>
   </body>
 </html>
