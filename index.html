@@ -10,7 +10,6 @@
     <script src="https://cdn.jsdelivr.net/gh/deltaluca/aframe-physics-system@latest/dist/aframe-physics-system.min.js"></script>
     <script src="script.js"></script>
     <script src="prod_spawner.js"></script>
- 
   </head>
   <body>
     <a-scene obb-collider="showColliders: true">
@@ -43,11 +42,11 @@
         scale="0.5 .5 .5"
       >
         <a-entity gltf-model="#left_barrier" id="linker_poortje"></a-entity>
-        <a-entity gltf-model="#right_barrier" id="rechter_poortje" rotation= "0 -90 0" position="aw.88 0 4.4"></a-entity>
+        <a-entity gltf-model="#right_barrier" id="rechter_poortje"></a-entity>
       </a-entity>
 
       <!-- sphere standing before the gate (to open the gate)-->
-      <a-sphere 
+      <a-sphere
         position="12 1 -4"
         radius="2"
         color="#89cff0"
@@ -55,9 +54,9 @@
         manual-collision-open
         id="collidable-open"
       ></a-sphere>
-      
+
       <!-- sphere standing after the gate (to close the gate) -->
-      <a-sphere 
+      <a-sphere
         position="12 1 -8"
         radius="2"
         color="tomato"
@@ -72,6 +71,7 @@
         position="0 1 1.5"
         rotation="0 0 0"
         manual-collision-open
+        manual-collision-close
         right-joystick-rotation
         log-camera-position
       >
@@ -150,6 +150,6 @@
       </a-entity>
     </a-scene>
   </body>
-  
-     <script src="collission.js"></script>
+
+  <script src="collission.js"></script>
 </html>
