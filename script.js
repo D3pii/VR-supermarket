@@ -10,7 +10,7 @@ function play() {
 AFRAME.registerComponent("done-sound", {
   init: function () {
     this.el.addEventListener(function (event) {
-      this.el.setAttribute("sound"src: #river"")
+      this.el.setAttribute("sound", "src: #sound_effect")
     });
   },
 });
@@ -18,14 +18,7 @@ AFRAME.registerComponent("done-sound", {
 AFRAME.registerComponent("log-held-item", {
   init: function () {
     this.el.addEventListener("grab-start", (evt) => {
-      if (items.length == 0) {
-        console.log("all items are grabbed");
-        play();
-
-        this.el.emit("done");
-
-        return;
-      }
+      
       var color = evt.detail.target.components.material.attrValue.color;
       console.log("Holding item:", color);
 
@@ -35,7 +28,15 @@ AFRAME.registerComponent("log-held-item", {
       } else {
         console.log("wrong product");
       }
+      
       console.log(`${items.length} items remaining`);
+      
+      if (items.length == 0) {
+        console.log("all items are grabbed");
+        play();
+        this.el.emit("done");
+        return;
+      }
     });
   },
 });
