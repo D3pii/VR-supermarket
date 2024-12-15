@@ -12,4 +12,4 @@ Als de boodschappenlijst leeg is krijg je een belletje te horen.
 
 
 # Animatie
-de animatie zit rechts bij de poortjes. als je hier naar toe loopt draaien deze open
+de animatie zit rechts bij de poortjes. als je hier naar toe loopt draaien deze open en als je er door heen bent gelopen sluiten deze.
