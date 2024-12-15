@@ -1,30 +1,41 @@
-let items = ["#F4B400", "#64B5F6"]
+let items = ["#F4B400", "#64B5F6"];
 
+function play() {
+  var audio = new Audio(
+    "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
+  );
+  audio.play();
+}
+
+AFRAME.registerComponent("done-sound", {
+  init: function () {
+    this.el.addEventListener(function (event) {
+      this.el.setAttribute("sound"src: #river"")
+    });
+  },
+});
 
 AFRAME.registerComponent("log-held-item", {
   init: function () {
-    function play() {
-      var audio = new Audio(
-        "https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184"
-      );
-      audio.play();
-    }
     this.el.addEventListener("grab-start", (evt) => {
-      if (items.length == 0){
-        console.log("all items are grabbed")
-        return
+      if (items.length == 0) {
+        console.log("all items are grabbed");
+        play();
+
+        this.el.emit("done");
+
+        return;
       }
-      var color = evt.detail.target.components.material.attrValue.color
+      var color = evt.detail.target.components.material.attrValue.color;
       console.log("Holding item:", color);
-      
-      if (items.includes(color)){
-        console.log("Product should be grabbed")
-        items = items.filter(item => item !== color)
+
+      if (items.includes(color)) {
+        console.log("Product should be grabbed");
+        items = items.filter((item) => item !== color);
+      } else {
+        console.log("wrong product");
       }
-      else {
-        console.log("wrong product")
-      }
-      console.log(`${items.length} items remaining`)
+      console.log(`${items.length} items remaining`);
     });
   },
 });

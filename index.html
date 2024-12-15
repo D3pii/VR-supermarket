@@ -18,8 +18,12 @@
         <a-asset-item
           id="supermarkt"
           src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/lowpoly_supermarket_1k.glb?v=1729451231789"
+          preload="true"
         ></a-asset-item>
+
+        <audio id="sound_effect" src="https://cdn.glitch.global/aaf1129f-e2d7-4e28-8f0a-900e0dc19edf/correct.webm?v=1729461116184" preload="auto"></audio>
       </a-assets>
+      
       <a-entity
         gltf-model="#supermarkt"
         position="2.55 0 -15"
@@ -54,14 +58,22 @@
 
       <a-entity id="producten">
         <!--donker groene schap-->
-        <a-entity id="donkergroene schap" >
-          <a-entity id="donkergroen boven" position="7.1 2.2 -14.55" rotation="0 -90 0">
+        <a-entity id="donkergroene schap">
+          <a-entity
+            id="donkergroen boven"
+            position="7.1 2.2 -14.55"
+            rotation="0 -90 0"
+          >
             <a-entity id="groene-pakken" position="0 0 0"></a-entity>
             <a-entity id="oranje-pakken" position="-3.275 0 0"></a-entity>
             <a-entity id="roze-pakken" position="-6.3 0 0"></a-entity>d
           </a-entity>
 
-          <a-entity id="donkergroen beneden" position="7.1 1 -14.38" rotation="0 -90 0">
+          <a-entity
+            id="donkergroen beneden"
+            position="7.1 1 -14.38"
+            rotation="0 -90 0"
+          >
             <a-entity id="oranje-flessen" position="0 0 0"></a-entity>
             <a-entity id="blauwe-flessen1" position="-1.35 0 0"></a-entity>
             <a-entity id="roze-flessen" position="-2.9 0 0"></a-entity>
@@ -72,14 +84,22 @@
 
         <!--limoen groene schap-->
         <a-entity id="limoengroene schap">
-          <a-entity id="limoengroen boven" position="1.75 2.2 -14.38" rotation="0 -90 0">
+          <a-entity
+            id="limoengroen boven"
+            position="1.75 2.2 -14.38"
+            rotation="0 -90 0"
+          >
             <a-entity id="groene-flessen1" position="0 0 0"></a-entity>
             <a-entity id="paars-flessen1" position="-1.2 0 0"></a-entity>
             <a-entity id="roze-flessen1" position="-3.0 0 0"></a-entity>
             <a-entity id="paars-flessen2" position="-4.65 0 0"></a-entity>
             <a-entity id="groene-flessen2" position="-6.45 0 0"></a-entity>
           </a-entity>
-          <a-entity id="limoengroen onder" position="1.75 1.1 -14.38" rotation="0 -90 0">
+          <a-entity
+            id="limoengroen onder"
+            position="1.75 1.1 -14.38"
+            rotation="0 -90 0"
+          >
             <a-entity id="gele-flessen1" position="0 0 0"></a-entity>
             <a-entity id="paarse-flessen3" position="-2.25 0 0"></a-entity>
             <a-entity id="roze-flessen2" position="-4.05 0 0"></a-entity>
